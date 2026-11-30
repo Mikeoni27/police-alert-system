@@ -1,16 +1,24 @@
-# React + Vite
+# 🚨 Real-Time Emergency Dispatch System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A full-stack, real-time emergency alert prototype designed for the Nigerian context. This system bridges the gap between citizens and law enforcement by accommodating **both** modern smartphones and basic feature phones.
 
-Currently, two official plugins are available:
+## 🧠 The Design Problem
+In many regions, emergency reporting is fragmented. Citizens with smartphones need a fast, discreet way to send GPS and audio evidence. However, a large portion of the population relies on basic feature phones (button phones) without internet or GPS capabilities. An effective system must serve both.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ The Solution
+This application consists of three interfaces:
 
-## React Compiler
+1. **Smartphone App:** Captures the user's real-time GPS location and allows them to record a voice note. It features an **Offline-First** toggle that caches the alert locally if the network drops, sending it automatically when the connection is restored.
+2. **Basic Phone Simulator:** A UI that mimics a classic USSD/SMS interface, allowing users without internet to send a quick text-based alert.
+3. **Police Dashboard:** A real-time command center that receives alerts instantly via WebSockets. It features a live interactive map (Leaflet) and an audio playback feed for voice notes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 💻 Tech Stack
+- **Frontend:** React, Vite, Leaflet.js (Mapping)
+- **Backend / Database:** Supabase (PostgreSQL, Row Level Security, Realtime WebSockets)
+- **Storage:** Supabase Storage (for secure audio evidence)
+- **Deployment:** Vercel (Frontend), Supabase (Cloud Backend)
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🔒 Security & Resilience
+- **Offline Queueing:** Uses LocalStorage to save alerts during network blackouts.
+- **Real-Time Sync:** Leverages Supabase Realtime channels to push new alerts to the police dashboard without a page refresh.
+- **Geolocation API:** Captures high-accuracy GPS coordinates directly from the browser.
