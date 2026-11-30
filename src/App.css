@@ -1,0 +1,102 @@
+/* 1. Global Reset & Light Theme */
+body, #root {
+  background-color: #f3f4f6; /* Light gray background */
+  color: #1f2937; /* Dark gray text */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 2. The Main Card */
+.card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05), 0 4px 6px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+/* 3. Typography */
+h1 {
+  color: #111827;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+p {
+  color: #6b7280;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+/* 4. Buttons */
+.btn-primary, .btn-secondary {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background-color: #2563eb; /* Professional Blue */
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  margin-bottom: 0;
+}
+
+.btn-secondary:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* 5. Override Inline Styles for Light Theme */
+div[style*="background-color: #1a1a1a"] {
+  background-color: #f3f4f6 !important;
+}
+
+/* Make the live feed match the light theme */
+div[style*="background: #2a2a2a"] {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+div[style*="color: #ccc"] {
+  color: #4b5563 !important;
+}
+
+div[style*="color: #666"] {
+  color: #9ca3af !important;
+}
+
+h2[style*="color: #ff4d4d"], h4[style*="color: #ff4d4d"] {
+  color: #dc2626 !important; /* Softer red for headers */
+}
